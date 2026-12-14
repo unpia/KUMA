@@ -1,0 +1,40 @@
+# Виртуальные окружения
+.venv/
+venv/
+env/
+ENV/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# База данных SQLite
+*.db
+*.sqlite
+*.sqlite3
+
+# Переменные окружения с секретами
+.env
+.env.local
+.env.*.local
+
+# Сборка PyInstaller
+dist/
+build/
+*.spec
+
+# IDE / редакторы
+.idea/
+.vscode/
+*.swp
+
+# ОС
+Thumbs.db
+Desktop.ini
+.DS_Store
