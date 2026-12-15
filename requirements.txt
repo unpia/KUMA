@@ -1,0 +1,15 @@
+# Указаны диапазоны версий для совместимости с Python 3.11 - 3.14.
+# --- Backend ---
+fastapi>=0.115,<1.0
+uvicorn[standard]>=0.34,<1.0
+SQLAlchemy>=2.0.36,<2.1
+pydantic>=2.10,<3.0
+pydantic-settings>=2.7,<3.0
+python-dotenv>=1.0,<2.0
+
+# --- Desktop UI / HTTP-клиент к backend ---
+customtkinter>=5.2.2,<6.0
+httpx>=0.28,<1.0
+
+# --- Сборка в .exe (для Python 3.14 требуется PyInstaller >= 6.15) ---
+pyinstaller>=6.15,<7.0
