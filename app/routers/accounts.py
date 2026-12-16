@@ -59,6 +59,12 @@ def get_account(
     "/{account_id}",
     response_model=AccountResponse,
     responses={404: {"model": ErrorResponse}, 422: {"model": ErrorResponse}},
+    summary="Обновить счёт (частично)",
+)
+@router.put(
+    "/{account_id}",
+    response_model=AccountResponse,
+    responses={404: {"model": ErrorResponse}, 422: {"model": ErrorResponse}},
     summary="Обновить счёт",
 )
 def update_account(

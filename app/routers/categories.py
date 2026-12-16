@@ -66,6 +66,12 @@ def get_category(
     "/{category_id}",
     response_model=CategoryResponse,
     responses={400: {"model": ErrorResponse}, 404: {"model": ErrorResponse}, 409: {"model": ErrorResponse}, 422: {"model": ErrorResponse}},
+    summary="Обновить категорию (частично)",
+)
+@router.put(
+    "/{category_id}",
+    response_model=CategoryResponse,
+    responses={400: {"model": ErrorResponse}, 404: {"model": ErrorResponse}, 409: {"model": ErrorResponse}, 422: {"model": ErrorResponse}},
     summary="Обновить категорию",
 )
 def update_category(
