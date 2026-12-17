@@ -1,20 +1,12 @@
 """Бизнес-логика по счетам."""
 
-from decimal import ROUND_HALF_UP, Decimal
-
 from sqlalchemy.orm import Session
 
 from app.core.exceptions import ConflictError, NotFoundError
 from app.models.account import Account
 from app.repositories.account import AccountRepository
 from app.schemas.account import AccountCreate, AccountUpdate
-
-_MONEY_QUANT = Decimal("0.01")
-
-
-def _to_money(value: float | Decimal | int) -> Decimal:
-    """Привести число к денежному виду (2 знака)."""
-    return Decimal(str(value)).quantize(_MONEY_QUANT, rounding=ROUND_HALF_UP)
+from app.services.money import to_money
 
 
 class AccountService:
@@ -38,7 +30,7 @@ class AccountService:
             name=data.name.strip(),
             type=data.type,
             currency=data.currency.upper(),
-            balance=_to_money(data.initial_balance),
+            balance=to_money(data.initial_balance),
             is_active=data.is_active,
         )
         self.repo.add(account)

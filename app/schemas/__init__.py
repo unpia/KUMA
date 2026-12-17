@@ -11,6 +11,12 @@ from app.schemas.category import (
     CategoryUpdate,
 )
 from app.schemas.common import ErrorDetail, ErrorResponse
+from app.schemas.transaction import (
+    TransactionCreate,
+    TransactionResponse,
+    TransactionUpdate,
+)
+from app.schemas.transfer import TransferCreate, TransferResponse
 
 __all__ = [
     "AccountCreate",
@@ -19,6 +25,11 @@ __all__ = [
     "CategoryCreate",
     "CategoryUpdate",
     "CategoryResponse",
+    "TransactionCreate",
+    "TransactionUpdate",
+    "TransactionResponse",
+    "TransferCreate",
+    "TransferResponse",
     "ErrorDetail",
     "ErrorResponse",
 ]

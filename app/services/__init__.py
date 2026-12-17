@@ -2,5 +2,12 @@
 
 from app.services.account import AccountService
 from app.services.category import CategoryService
+from app.services.transaction import TransactionService
+from app.services.transfer import TransferService
 
-__all__ = ["AccountService", "CategoryService"]
+__all__ = [
+    "AccountService",
+    "CategoryService",
+    "TransactionService",
+    "TransferService",
+]
