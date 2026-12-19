@@ -6,6 +6,7 @@ from decimal import Decimal
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 from app.models.enums import TransactionType
+from app.schemas.budget import BudgetUsage
 
 
 def _reject_transfer(value: TransactionType | None) -> TransactionType | None:
@@ -62,3 +63,5 @@ class TransactionResponse(BaseModel):
     occurred_at: datetime
     created_at: datetime
     updated_at: datetime
+    # Расчёт по бюджету месяца операции (только для расходов с заданным лимитом).
+    budget: BudgetUsage | None = None
