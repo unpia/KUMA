@@ -5,6 +5,7 @@ from app.schemas.account import (
     AccountResponse,
     AccountUpdate,
 )
+from app.schemas.analytics import AnalyticsSummary, CategoryExpense
 from app.schemas.budget import (
     BudgetCreate,
     BudgetResponse,
@@ -19,6 +20,11 @@ from app.schemas.category import (
     CategoryUpdate,
 )
 from app.schemas.common import ErrorDetail, ErrorResponse
+from app.schemas.template import (
+    RecurringTemplateCreate,
+    RecurringTemplateResponse,
+    RecurringTemplateUpdate,
+)
 from app.schemas.transaction import (
     TransactionCreate,
     TransactionResponse,
@@ -36,6 +42,8 @@ __all__ = [
     "BudgetUsage",
     "BudgetStatus",
     "parse_period",
+    "AnalyticsSummary",
+    "CategoryExpense",
     "CategoryCreate",
     "CategoryUpdate",
     "CategoryResponse",
@@ -44,6 +52,9 @@ __all__ = [
     "TransactionResponse",
     "TransferCreate",
     "TransferResponse",
+    "RecurringTemplateCreate",
+    "RecurringTemplateUpdate",
+    "RecurringTemplateResponse",
     "ErrorDetail",
     "ErrorResponse",
 ]

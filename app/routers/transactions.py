@@ -45,6 +45,36 @@ def list_transactions(
     )
 
 
+@router.get(
+    "/export",
+    response_class=Response,
+    responses={200: {"content": {"text/csv": {}}, "description": "CSV-файл (UTF-8 с BOM)"}},
+    summary="Экспорт операций в CSV (с теми же фильтрами, что у списка)",
+)
+def export_transactions(
+    account_id: int | None = Query(default=None, description="Фильтр по счёту"),
+    category_id: int | None = Query(default=None, description="Фильтр по категории"),
+    type: TransactionType | None = Query(default=None, description="Фильтр по типу"),
+    date_from: date | None = Query(default=None, description="Начало периода (включительно)"),
+    date_to: date | None = Query(default=None, description="Конец периода (включительно)"),
+    service: TransactionService = Depends(get_service),
+) -> Response:
+    csv_text = service.export_csv(
+        account_id=account_id,
+        category_id=category_id,
+        transaction_type=type,
+        date_from=date_from,
+        date_to=date_to,
+    )
+    # UTF-8 BOM в начале файла, чтобы Excel на Windows корректно открыл кириллицу.
+    content = ("\ufeff" + csv_text).encode("utf-8")
+    return Response(
+        content=content,
+        media_type="text/csv; charset=utf-8",
+        headers={"Content-Disposition": 'attachment; filename="transactions.csv"'},
+    )
+
+
 @router.post(
     "",
     response_model=TransactionResponse,

@@ -1,5 +1,7 @@
 """Бизнес-логика по операциям (доход/расход) с пересчётом баланса счёта."""
 
+import csv
+import io
 from datetime import date, datetime
 from decimal import Decimal
 
@@ -141,6 +143,46 @@ class TransactionService:
         if transaction is None:
             raise NotFoundError("Операция не найдена", code="transaction_not_found")
         return transaction
+
+    def export_csv(
+        self,
+        *,
+        account_id: int | None = None,
+        category_id: int | None = None,
+        transaction_type: TransactionType | None = None,
+        date_from: date | None = None,
+        date_to: date | None = None,
+    ) -> str:
+        """Сформировать CSV со списком операций (с теми же фильтрами).
+
+        Возвращает текст без BOM — BOM добавляет слой роутера при отдаче.
+        """
+        transactions = self.repo.list(
+            account_id=account_id,
+            category_id=category_id,
+            transaction_type=transaction_type,
+            date_from=date_from,
+            date_to=date_to,
+        )
+        buffer = io.StringIO()
+        writer = csv.writer(buffer)
+        writer.writerow(
+            ["ID", "Дата", "Тип", "Счёт", "Счёт-получатель", "Категория", "Сумма", "Описание"]
+        )
+        for tx in transactions:
+            writer.writerow(
+                [
+                    tx.id,
+                    tx.occurred_at.strftime("%Y-%m-%d %H:%M:%S"),
+                    tx.type.value,
+                    tx.account.name if tx.account else "",
+                    tx.target_account.name if tx.target_account else "",
+                    tx.category.name if tx.category else "",
+                    f"{to_money(tx.amount):.2f}",
+                    tx.description or "",
+                ]
+            )
+        return buffer.getvalue()
 
     # --- Изменение --------------------------------------------------------------
 
