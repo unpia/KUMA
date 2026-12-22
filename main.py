@@ -9,6 +9,7 @@
 """
 
 import argparse
+import os
 import sys
 import threading
 import time
@@ -23,6 +24,19 @@ __all__ = ["app", "main"]
 
 HEALTH_TIMEOUT_SECONDS = 20.0
 HEALTH_POLL_INTERVAL_SECONDS = 0.25
+
+
+def _ensure_std_streams() -> None:
+    """Подстраховать вывод в windowed-сборке (.exe без консоли).
+
+    В режиме ``--windowed`` у процесса нет консоли, поэтому ``sys.stdout`` и
+    ``sys.stderr`` равны ``None``. Uvicorn и модуль ``logging`` пишут в ``stderr``,
+    из-за чего приложение падало бы при первом запросе. Подменяем отсутствующие
+    потоки на «пустой» (``os.devnull``), чтобы логирование не ломало работу.
+    """
+    for name in ("stdout", "stderr"):
+        if getattr(sys, name, None) is None:
+            setattr(sys, name, open(os.devnull, "w", encoding="utf-8"))
 
 
 def _run_server() -> None:
@@ -78,6 +92,7 @@ def _launch_ui() -> bool:
 
 
 def main() -> int:
+    _ensure_std_streams()
     parser = argparse.ArgumentParser(description="Платформа учёта расходов и бюджетов.")
     parser.add_argument(
         "--api-only",
